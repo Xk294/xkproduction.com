@@ -139,6 +139,7 @@ export default defineNuxtConfig({
       { loc: '/services/project-production', priority: 0.9, changefreq: 'weekly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/services/live-production', priority: 0.8, changefreq: 'weekly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/services/commercial-audio', priority: 0.8, changefreq: 'weekly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/services/ki-am', priority: 0.9, changefreq: 'weekly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/production', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       {
         loc: '/journal',
@@ -150,6 +151,10 @@ export default defineNuxtConfig({
           { loc: 'https://xkproduction.com/images/blog-mix-master.jpg', title: 'Mix Master là gì', caption: 'Hướng dẫn mixing và mastering' }
         ]
       },
+      { loc: '/journal/gia-hoa-am-phoi-khi-2026', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/thue-am-thanh-anh-sang-live-sound-su-kien-tphcm', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/san-xuat-nhat-ki-cua-me-mai-linh', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/thu-am-gia-2026', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/phong-thu-am-binh-phuoc', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
@@ -285,8 +290,13 @@ export default defineNuxtConfig({
         '/services/project-production',
         '/services/live-production',
         '/services/commercial-audio',
+        '/services/ki-am',
         '/production',
         '/journal',
+        '/journal/gia-hoa-am-phoi-khi-2026',
+        '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac',
+        '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music',
+        '/journal/thue-am-thanh-anh-sang-live-sound-su-kien-tphcm',
         '/journal/san-xuat-nhat-ki-cua-me-mai-linh',
         '/journal/thu-am-gia-2026',
         '/journal/phong-thu-am-binh-phuoc',

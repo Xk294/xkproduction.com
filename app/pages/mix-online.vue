@@ -58,7 +58,7 @@
           <!-- Basic -->
           <div class="pricing-card glass-card hover-lift">
             <h3>Online Basic</h3>
-            <div class="price">300.000₫<span>/bài</span></div>
+            <div class="price">350.000₫<span>/bài</span></div>
             <ul class="features-list">
               <li><i class="fa-solid fa-check"></i> Nhận stereo mixdown từ khách</li>
               <li><i class="fa-solid fa-check"></i> EQ/Compression tổng thể</li>
@@ -193,7 +193,7 @@
                 <div class="custom-select-wrap">
                   <select id="package" v-model="form.package" :class="{ error: formErrors.package }">
                     <option value="">Chọn gói...</option>
-                    <option value="Basic">Online Basic (300.000₫)</option>
+                    <option value="Basic">Online Basic (350.000₫)</option>
                     <option value="Pro">Online Pro (500.000₫)</option>
                     <option value="Premium">Online Premium (800.000₫)</option>
                   </select>
@@ -226,7 +226,7 @@ import { reactive, ref, onUnmounted } from 'vue'
 
 useSeoMeta({
   title: 'Mix & Master Online — Gửi File Nhận Bản Mix Chuyên Nghiệp | XKProduction',
-  description: 'Dịch vụ mix và master online toàn quốc. Gửi file qua Google Drive, nhận bản mix chuẩn Spotify trong 48-72h. Từ 300.000₫/bài.',
+  description: 'Dịch vụ mix và master online toàn quốc. Gửi file qua Google Drive, nhận bản mix chuẩn Spotify trong 48-72h. Từ 350.000₫/bài.',
   keywords: 'mix master online, gửi file mix master, mixing online Việt Nam, mastering online, mix nhạc online',
   ogTitle: 'Mix & Master Online — XKProduction Studio',
   ogDescription: 'Dịch vụ mix và master online chuẩn Spotify -14 LUFS toàn quốc. Nhận bài trong 48-72h.',
@@ -243,7 +243,7 @@ useSeoMeta({
 useSchemaOrg([
   defineWebPage({
     name: 'Mix & Master Online — Gửi File Nhận Bản Mix Chuyên Nghiệp | XKProduction',
-    description: 'Dịch vụ mix và master online toàn quốc. Gửi file qua Google Drive, nhận bản mix chuẩn Spotify trong 48-72h. Từ 300.000₫/bài.'
+    description: 'Dịch vụ mix và master online toàn quốc. Gửi file qua Google Drive, nhận bản mix chuẩn Spotify trong 48-72h. Từ 350.000₫/bài.'
   }),
   defineLocalBusiness({
     '@id': 'https://xkproduction.com/#localbusiness',
@@ -277,7 +277,7 @@ const formErrors = reactive({ name: '', phone: '', package: '', link: '' })
 const submitState = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
 
 const packageAmounts: Record<string, number> = {
-  Basic: 300000,
+  Basic: 350000,
   Pro: 500000,
   Premium: 800000
 }

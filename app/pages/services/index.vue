@@ -114,12 +114,12 @@
         </div>
       </section>
 
-      <!-- 6 CAPABILITIES DIRECTORY -->
+      <!-- 7 CAPABILITIES DIRECTORY -->
       <section class="services-directory-section">
         <div class="directory-header-row">
           <div>
             <span class="badge-v2 amber">{{ isVi ? 'CÁC DỊCH VỤ CHÍNH' : 'CAPABILITY DIRECTORY' }}</span>
-            <h2 class="section-heading">{{ isVi ? '6 Dịch Vụ Sản Xuất Âm Nhạc' : '6 Core Production Services' }}</h2>
+            <h2 class="section-heading">{{ isVi ? '7 Dịch Vụ Sản Xuất Âm Nhạc' : '7 Core Production Services' }}</h2>
             <p class="section-desc">
               {{ isVi
                 ? 'Giải quyết trọn vẹn mọi mắt xích: từ phối khí, mix master, thu âm vocal đến tổ chức âm thanh ban nhạc live và sản xuất TVC thương mại.'

@@ -264,6 +264,8 @@ export function useStudioAudio() {
     const idx = studioPlaylist.findIndex(t => t.id === id)
     if (idx !== -1) {
       playTrack(idx)
+    } else if (import.meta.dev) {
+      console.warn(`[useStudioAudio] Track id "${id}" not found in studioPlaylist`)
     }
   }
 

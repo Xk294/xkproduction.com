@@ -9,9 +9,9 @@
     <!-- ===== HERO SECTION ===== -->
     <section class="page-hero">
       <div class="editorial-container">
-        <span class="hero-badge"><i class="fa-solid fa-keyboard"></i> HOÀ ÂM PHỐI KHÍ</span>
-        <h1 class="page-hero-title">Hoà Âm <span class="text-gradient-animated">Phối Khí</span> Chuyên Nghiệp</h1>
-        <p class="page-hero-sub">Đánh thức linh hồn ca khúc — Biến ý tưởng thô sơ thành bản phối hoàn thiện, chuyên nghiệp, nhiều lớp nhạc cụ chuẩn phát hành.</p>
+        <span class="hero-badge"><i class="fa-solid fa-keyboard"></i> ARRANGER · HOÀ ÂM PHỐI KHÍ ĐỘC BẢN</span>
+        <h1 class="page-hero-title">Hoà Âm <span class="text-gradient-animated">Phối Khí</span> Độc Bản</h1>
+        <p class="page-hero-sub">Chỉ cần một đoạn ngân nga ghi âm bằng điện thoại — Kiệt trực tiếp nghe thử, dựng bản phối nhiều lớp nhạc cụ đúng màu giọng và đồng hành đến khi bạn thật sự ưng ý.</p>
       </div>
     </section>
 
@@ -47,6 +47,11 @@
             </div>
           </div>
 
+          <!-- Before / After Audio Proof -->
+          <div style="margin: 0 0 4rem;">
+            <XKAudioCompare />
+          </div>
+
           <!-- Story Workflow Steps -->
           <div class="details-rich-text">
             <span class="header-tag">QUY TRÌNH SẢN XUẤT</span>
@@ -67,20 +72,51 @@
                 <span>Tiến hành phối đầy đủ các dải nhạc cụ, thu âm nhạc cụ thật (nếu có yêu cầu) và thiết kế sound design.</span>
               </li>
               <li>
-                <strong>Chỉnh sửa & Bàn giao:</strong>
+                <strong>Chỉnh sửa &amp; Bàn giao:</strong>
                 <span>Nghệ sĩ nghe toàn bộ bản phối đầy đủ và phản hồi chỉnh sửa chi tiết. XKProduction bàn giao file WAV stereo và Stem nhạc cụ lẻ.</span>
               </li>
             </ol>
+
+            <!-- Anxiety-Handling FAQ -->
+            <div class="hoa-am-faq">
+              <span class="header-tag">GIẢI ĐÁP NHANH</span>
+              <h3>Câu Hỏi Thường Gặp Khi Đặt Phối Khí</h3>
+              <div class="faq-list-inline">
+                <div class="faq-item-inline glass-card">
+                  <strong>Mình không biết nhạc lý, chỉ có đoạn ngân nga bằng điện thoại có phối được không?</strong>
+                  <p>Hoàn toàn được. Hơn nửa số khách của Kiệt gửi file ghi âm điện thoại mộc. Kiệt sẽ bắt tone, chọn hợp âm và gửi bản nháp khung để bạn duyệt trước khi phối sâu.</p>
+                </div>
+                <div class="faq-item-inline glass-card">
+                  <strong>Thời gian hoàn thiện một bản phối mất bao lâu?</strong>
+                  <p>Thông thường từ 5–7 ngày làm việc (gửi Draft 1 sau 2–3 ngày để bạn duyệt cấu trúc và màu nhạc). Có hỗ trợ gói làm gấp nếu bạn cần kịp lịch ra bài.</p>
+                </div>
+                <div class="faq-item-inline glass-card">
+                  <strong>Bản phối xong có thuộc quyền sử dụng độc quyền của mình không?</strong>
+                  <p>100% độc bản cho riêng bài hát của bạn, không bán lại cho người khác. Bàn giao đầy đủ WAV 24-bit, beat karaoke và stems theo gói.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Sidebar Area -->
         <aside class="sidebar-area">
           <div class="sidebar-card glass-card">
+            <h3>Gửi demo ngân nga — Kiệt nghe thử miễn phí</h3>
+            <p>Chưa biết nên chọn gói nào hay phối theo dòng nhạc nào hợp giọng? Cứ nhắn Zalo gửi đoạn hát mộc, Kiệt tư vấn hướng phối và báo giá rõ ràng trước khi làm.</p>
+            <a href="https://zalo.me/0355356294" target="_blank" rel="noopener" class="btn btn-primary btn-sidebar-link" style="margin-bottom: 0.75rem;">
+              <i class="fa-solid fa-comment-dots"></i> Nhắn Zalo Gửi Demo
+            </a>
+            <NuxtLink to="/build-project?service=combo-artist" class="btn btn-secondary btn-sidebar-link">
+              Combo Phối Khí + Mix Master
+            </NuxtLink>
+          </div>
+
+          <div class="sidebar-card glass-card">
             <h3>Đa dạng dòng nhạc</h3>
             <p>Chúng tôi có kinh nghiệm thực chiến dày dặn trong sản xuất hầu hết các thể loại nhạc hiện đại:</p>
             <ul class="genre-list">
-              <li><i class="fa-solid fa-music"></i> Pop / Ballad / R&B</li>
+              <li><i class="fa-solid fa-music"></i> Pop / Ballad / R&amp;B</li>
               <li><i class="fa-solid fa-music"></i> Rap / Hip-hop / Lo-fi</li>
               <li><i class="fa-solid fa-music"></i> Acoustic / Pop-rock</li>
               <li><i class="fa-solid fa-music"></i> EDM / Vinahouse / Dance</li>
@@ -89,9 +125,9 @@
           </div>
 
           <div class="sidebar-card glass-card">
-            <h3>Lộ trình sản xuất đồng bộ</h3>
-            <p>Kết hợp trọn gói <strong>Hoà âm → Thu âm → Mix & Master</strong> để giữ màu sắc âm nhạc nhất quán từ bản phối đến bản master cuối cùng.</p>
-            <NuxtLink to="/services" class="btn btn-secondary btn-sidebar-link">Xem tất cả dịch vụ</NuxtLink>
+            <h3>Lộ trình ra bài trọn gói (Tiết kiệm hơn)</h3>
+            <p>Kết hợp <strong>Hoà âm phối khí + Mix &amp; Master</strong> giúp bản phối và giọng hát đồng bộ màu âm ngay từ đầu, tối ưu chi phí hơn đặt lẻ từng khâu.</p>
+            <NuxtLink to="/build-project?service=combo-artist" class="btn btn-secondary btn-sidebar-link">Dự toán gói trọn gói</NuxtLink>
           </div>
         </aside>
       </div>
@@ -134,7 +170,7 @@ useSchemaOrg([
     image: 'https://xkproduction.com/logo.png',
     offers: [
       { name: 'Hoà Âm Phối Khí Cơ Bản', price: '2000000', priceCurrency: 'VND' },
-      { name: 'Hoà Âm Phối Khí Nâng Cao', price: '3000000', priceCurrency: 'VND' }
+      { name: 'Hoà Âm Phối Khí Nâng Cao', price: '2500000', priceCurrency: 'VND' }
     ]
   })
 ])
@@ -482,6 +518,35 @@ const hoaAmPlans = [
   margin-bottom: 0.25rem;
   font-size: 0.98rem;
   font-weight: 750;
+}
+
+.hoa-am-faq {
+  margin-top: 4rem;
+}
+
+.faq-list-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.faq-item-inline {
+  padding: 1.35rem 1.5rem;
+}
+
+.faq-item-inline strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  margin-bottom: 0.45rem;
+}
+
+.faq-item-inline p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-light);
+  line-height: 1.65;
 }
 
 /* Sidebar styles */

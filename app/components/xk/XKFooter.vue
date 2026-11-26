@@ -4,12 +4,12 @@
       <!-- TOP STATEMENT ROW -->
       <div class="footer-top-strip">
         <div class="footer-manifesto">
-          <span class="badge-v2 amber">{{ isVi ? 'SẢN XUẤT ÂM NHẠC XKPRODUCTION' : 'XKPRODUCTION MUSIC STUDIO' }}</span>
-          <h2 class="footer-statement-title">{{ isVi ? 'ĐỒNG HÀNH CÙNG BẠN TỪ BẢN THU ĐẦU TIÊN.' : 'FROM YOUR FIRST DEMO TO FINAL MASTER.' }}</h2>
+          <span class="badge-v2 amber">{{ isVi ? 'ARRANGER · MIX & MASTER · XKPRODUCTION' : 'ARRANGEMENT · MIX & MASTER · XKPRODUCTION' }}</span>
+          <h2 class="footer-statement-title">{{ isVi ? 'TỪ ĐOẠN NGÂN NGA ĐẦU TIÊN ĐẾN BẢN MASTER PHÁT HÀNH.' : 'FROM YOUR FIRST VOICE MEMO TO FINAL MASTER.' }}</h2>
           <p class="footer-statement-sub">
             {{ isVi
-              ? 'Sản xuất âm nhạc bài bản, hoà âm phối khí độc bản và hỗ trợ phát hành nhạc số miễn phí tại Thủ Đức, TP. Hồ Chí Minh & nhận làm online toàn quốc.'
-              : 'Dedicated bespoke music production, custom arrangement, and free DSP release support in Thu Duc, HCMC & online nationwide.'
+              ? 'Chuyên sâu Hoà âm phối khí độc bản và Mix & Master chuẩn phát hành số (-14 LUFS). Nhận làm online toàn quốc & trực tiếp tại Thủ Đức, TP.HCM — gửi demo qua Zalo để Kiệt nghe thử miễn phí.'
+              : 'Dedicated bespoke Music Arrangement and streaming-ready Mix & Master (-14 LUFS). Online nationwide & in Thu Duc, HCMC — send your demo via Zalo for a free review.'
             }}
           </p>
         </div>

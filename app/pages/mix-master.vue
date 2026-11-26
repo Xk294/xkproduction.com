@@ -113,6 +113,14 @@
               <i class="fa-solid fa-comment"></i> Nhận tư vấn Zalo ngay
             </a>
           </div>
+
+          <div class="sidebar-card glass-card">
+            <h3>Cần bản phối độc bản trước khi Mix?</h3>
+            <p>Đặt combo <strong>Hoà âm phối khí + Mix &amp; Master</strong> để đồng bộ màu âm ngay từ bản phối và tiết kiệm chi phí hơn đặt lẻ.</p>
+            <NuxtLink to="/hoa-am-phoi-khi" class="btn btn-secondary btn-sidebar-contact" style="width: 100%;">
+              <i class="fa-solid fa-keyboard"></i> Xem dịch vụ Hoà Âm Phối Khí
+            </NuxtLink>
+          </div>
         </aside>
       </div>
     </section>
@@ -162,7 +170,7 @@ const mixPlans = [
       'Lọc sạch tạp âm và tiếng thở nặng nề, giữ cảm giác mộc mạc',
       'Không gian âm thanh ấm áp, êm tai, không bị chói gắt',
       'Âm lượng to tròn, nghe dễ chịu trên tai nghe và loa điện thoại',
-      'Xuất đầy đủ file chất lượng cao để nghe và tự tin chia sẻ'
+      'Giao bản hoàn thiện trong 48–72h · Hỗ trợ 2 đợt chỉnh sửa miễn phí'
     ],
     featured: false, badge: ''
   },
@@ -177,7 +185,7 @@ const mixPlans = [
       'Hòa quyện tinh tế để nhạc nền nâng đỡ tiếng hát, không lấn át lời ca',
       'Tối ưu âm thanh nghe to rõ, đầy đặn trên mọi dòng điện thoại, loa xe hơi',
       'Bàn giao đầy đủ bản hát chính, bản beat không lời và bản beat có bè',
-      'Lắng nghe và chỉnh sửa cùng bạn đến khi bạn thật sự ưng ý'
+      'Giao bản trong 48–72h · Lắng nghe và chỉnh sửa cùng bạn đến khi ưng ý'
     ],
     featured: true, badge: 'Phổ biến'
   }

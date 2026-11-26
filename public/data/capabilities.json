@@ -1152,21 +1152,41 @@
     "features": [
       {
         "title": "Kí Âm Từ Mọi Nguồn Tư Liệu",
-        "desc": "Chỉ cần gửi đoạn ghi âm điện thoại, video hát mộc hoặc file thu âm, chúng tôi sẽ kí âm chính xác.",
+        "description": "Chỉ cần gửi đoạn ghi âm điện thoại, video hát mộc hoặc file thu âm, chúng tôi sẽ kí âm chính xác.",
         "enTitle": "Transcribing from Any Source",
-        "enDesc": "Simply send a voice memo, acoustic phone video, or demo audio."
+        "enDescription": "Simply send a voice memo, acoustic phone video, or demo audio."
       },
       {
         "title": "Hợp Âm Soạn Khoa Học & Dễ Đọc",
-        "desc": "Ký hiệu hợp âm rõ ràng, thống nhất, giúp nhạc công dễ nhìn và đệm hát chuẩn xác ngay từ lần đọc đầu tiên.",
+        "description": "Ký hiệu hợp âm rõ ràng, thống nhất, giúp nhạc công dễ nhìn và đệm hát chuẩn xác ngay từ lần đọc đầu tiên.",
         "enTitle": "Clean & Legible Notation",
-        "enDesc": "Intuitive chord nomenclature allowing musicians to read and accompany effortlessly."
+        "enDescription": "Intuitive chord nomenclature allowing musicians to read and accompany effortlessly."
       },
       {
         "title": "Bàn Giao Nhanh Chóng Trong 24-48 Giờ",
-        "desc": "Đáp ứng tiến độ kịp thời cho các lịch nộp hồ sơ bản quyền hoặc lịch tập dượt ban nhạc gấp.",
+        "description": "Đáp ứng tiến độ kịp thời cho các lịch nộp hồ sơ bản quyền hoặc lịch tập dượt ban nhạc gấp.",
         "enTitle": "Fast Turnaround in 24-48 Hours",
-        "enDesc": "Rapid delivery to meet urgent copyright filing deadlines or concert rehearsals."
+        "enDescription": "Rapid delivery to meet urgent copyright filing deadlines or concert rehearsals."
+      }
+    ],
+    "guarantees": [
+      {
+        "title": "Chính Xác Từng Nốt & Nhịp",
+        "desc": "Kí âm chuẩn xác nốt nhạc, trường độ và ca từ theo đúng bản ghi âm của tác giả.",
+        "enTitle": "100% Score Accuracy",
+        "enDesc": "Accurate pitch, rhythm, and lyric notation matched to the author audio source."
+      },
+      {
+        "title": "Chuẩn Thể Thức Bản Quyền",
+        "desc": "Trình bày đúng thể thức quy định để nộp hồ sơ đăng ký quyền tác giả âm nhạc.",
+        "enTitle": "Copyright Filing Ready",
+        "enDesc": "Standard score formatting compliant with music copyright registration offices."
+      },
+      {
+        "title": "Hỗ Trợ Chỉnh Sửa Chu Đáo",
+        "desc": "Hỗ trợ đổi tone hoặc tinh chỉnh hợp âm theo mong muốn của bạn.",
+        "enTitle": "Supportive Revisions",
+        "enDesc": "Friendly adjustments for transposition or custom accompaniment preferences."
       }
     ],
     "workflow": [

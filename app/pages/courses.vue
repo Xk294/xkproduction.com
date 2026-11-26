@@ -350,9 +350,13 @@
             v-for="(faq, i) in faqs" :key="i"
             class="faq-accordion-item matte-card"
             :class="{ open: openFaq === i }"
-            @click="openFaq = openFaq === i ? -1 : i"
           >
-            <button class="faq-question-btn" :aria-expanded="openFaq === i">
+            <button
+              type="button"
+              class="faq-question-btn"
+              :aria-expanded="openFaq === i"
+              @click="openFaq = openFaq === i ? -1 : i"
+            >
               <span>{{ faq.q }}</span>
               <span class="faq-icon-wrap">
                 <i class="fa-solid" :class="openFaq === i ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
@@ -2032,7 +2036,6 @@ const faqs = [
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
-  cursor: pointer;
 }
 
 .faq-question-btn {

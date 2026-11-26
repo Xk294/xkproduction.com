@@ -34,7 +34,7 @@ onMounted(() => {
     <div class="desktop-contact-dock glass-card">
       <div class="dock-status-pill">
         <span class="pulse-dot"></span>
-        <span class="status-txt">{{ isVi ? 'Sẵn Sàng Nhận Dự Án' : 'Booking Open' }}</span>
+        <span class="status-txt">{{ isVi ? 'Kiệt Đang Online · Tư Vấn Miễn Phí' : 'Producer Online · Free Review' }}</span>
       </div>
 
       <div class="dock-divider"></div>
@@ -45,14 +45,14 @@ onMounted(() => {
         target="_blank"
         rel="noopener"
         class="dock-item-btn zalo-dock"
-        title="Chat Zalo với Music Producer"
+        :title="isVi ? 'Gửi demo qua Zalo để Kiệt nghe thử miễn phí' : 'Send your demo via Zalo for a free review'"
         aria-label="Liên hệ Zalo"
         @click="trackCta('Sticky Zalo Desktop')"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 3C6.48 3 2 6.94 2 11.8c0 2.8 1.46 5.3 3.75 6.92-.16.96-.68 2.5-1.57 3.65 1.5-.2 3.32-.82 4.67-1.8.98.28 2.04.43 3.15.43 5.52 0 10-3.94 10-8.8S17.52 3 12 3zm1.6 11.8h-4.3c-.3 0-.5-.2-.4-.5l2.6-4.5h-2.1c-.3 0-.5-.2-.5-.5s.2-.5.5-.5h4c.3 0 .5.2.4.5l-2.6 4.5h2.4c.3 0 .5.2.5.5s-.2.5-.5.5z"/>
         </svg>
-        <span>Zalo Tư Vấn</span>
+        <span>{{ isVi ? 'Nhắn Zalo Gửi Demo' : 'Zalo Consultation' }}</span>
       </a>
 
       <!-- Phone Button -->
@@ -87,7 +87,7 @@ onMounted(() => {
     <div class="mobile-bottom-bar" :class="{ 'has-audio-dock': isAudioActive }">
       <a href="tel:0355356294" class="mobile-bar-action" @click="trackCta('Sticky Phone Mobile')">
         <i class="fa-solid fa-phone"></i>
-        <span>Gọi Ngay</span>
+        <span>{{ isVi ? 'Gọi Kiệt' : 'Call Now' }}</span>
       </a>
 
       <a href="https://zalo.me/0355356294" target="_blank" rel="noopener" class="mobile-bar-action primary-action" @click="trackCta('Sticky Zalo Mobile')">
@@ -96,12 +96,12 @@ onMounted(() => {
             <path d="M12 3C6.48 3 2 6.94 2 11.8c0 2.8 1.46 5.3 3.75 6.92-.16.96-.68 2.5-1.57 3.65 1.5-.2 3.32-.82 4.67-1.8.98.28 2.04.43 3.15.43 5.52 0 10-3.94 10-8.8S17.52 3 12 3zm1.6 11.8h-4.3c-.3 0-.5-.2-.4-.5l2.6-4.5h-2.1c-.3 0-.5-.2-.5-.5s.2-.5.5-.5h4c.3 0 .5.2.4.5l-2.6 4.5h2.4c.3 0 .5.2.5.5s-.2.5-.5.5z"/>
           </svg>
         </div>
-        <span>Chat Zalo Báo Giá</span>
+        <span>{{ isVi ? 'Zalo Gửi Demo' : 'Zalo Quote' }}</span>
       </a>
 
-      <NuxtLink to="/contact?mode=booking" class="mobile-bar-action" @click="trackCta('Sticky Booking Mobile')">
-        <i class="fa-solid fa-calendar-check"></i>
-        <span>Đặt Lịch</span>
+      <NuxtLink to="/build-project" class="mobile-bar-action" @click="trackCta('Sticky Estimate Mobile')">
+        <i class="fa-solid fa-sliders"></i>
+        <span>{{ isVi ? 'Dự Toán' : 'Estimate' }}</span>
       </NuxtLink>
     </div>
   </div>

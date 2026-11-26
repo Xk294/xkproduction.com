@@ -69,9 +69,11 @@ const selectedCategory = ref('Tất Cả')
 const categories = [
   'Tất Cả',
   'Hoà Âm Phối Khí',
-  'Thu Âm',
   'Mix & Master',
-  'Kiến Thức Studio'
+  'Live Sound',
+  'Kiến Thức',
+  'Bảng Giá',
+  'Giới Thiệu'
 ]
 
 const filteredPosts = computed(() => {

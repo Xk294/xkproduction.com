@@ -249,7 +249,7 @@
                 </div>
                 <div v-if="needRush" class="breakdown-row">
                   <span class="row-label">{{ isVi ? `Phụ phí làm gấp (${songCount} bài)` : `Rush Delivery (${songCount} tracks)` }}</span>
-                  <span class="row-val font-mono">+{{ formatCurrency(300000 * songCount) }}</span>
+                  <span class="row-val font-mono">+{{ formatCurrency(ADDON_RUSH_PRICE * songCount) }}</span>
                 </div>
               </div>
 
@@ -556,6 +556,20 @@
                 </div>
               </div>
             </div>
+            <!-- BRIEF SUBMISSION FEEDBACK -->
+            <div v-if="briefSubmitStatus === 'success'" class="brief-feedback-banner is-success">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <strong>{{ isVi ? 'Đã gửi hồ sơ dự án thành công!' : 'Project brief submitted successfully!' }}</strong>
+                <p>{{ isVi ? 'Producer Nguyễn Xuân Kiệt đã nhận được thông tin và sẽ liên hệ lại qua SĐT/Zalo của bạn trong vòng 2 giờ.' : 'Producer Nguyen Xuan Kiet received your brief and will reach out within 2 hours.' }}</p>
+              </div>
+            </div>
+            <div v-else-if="briefSubmitError" class="brief-feedback-banner is-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <div>
+                <strong>{{ briefSubmitError }}</strong>
+              </div>
+            </div>
           </div>
 
           <!-- WIZARD STEP NAVIGATION BAR -->
@@ -584,11 +598,12 @@
             <div v-else class="step-final-actions">
               <button
                 type="button"
-                class="btn-brief-copy"
-                @click="copyDetailedBrief"
+                class="btn-brief-submit"
+                :disabled="briefSubmitting"
+                @click="submitDetailedBrief"
               >
-                <i class="fa-solid fa-copy"></i>
-                <span>{{ briefCopied ? (isVi ? 'ĐÃ SAO CHÉP BRIEF' : 'COPIED') : (isVi ? 'SAO CHÉP BRIEF' : 'COPY BRIEF') }}</span>
+                <i :class="briefSubmitting ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-paper-plane'"></i>
+                <span>{{ briefSubmitting ? (isVi ? 'ĐANG GỬI HỒ SƠ...' : 'SUBMITTING...') : (isVi ? 'GỬI HỒ SƠ TRỰC TIẾP' : 'SUBMIT BRIEF NOW') }}</span>
               </button>
 
               <a
@@ -599,8 +614,17 @@
                 @click="trackEstimatorAction('Send Brief Zalo')"
               >
                 <i class="fa-solid fa-comment-dots"></i>
-                <span>{{ isVi ? 'GỬI BRIEF QUA ZALO PRODUCER' : 'SEND BRIEF TO ZALO' }}</span>
+                <span>{{ isVi ? 'GỬI QUA ZALO' : 'SEND VIA ZALO' }}</span>
               </a>
+
+              <button
+                type="button"
+                class="btn-brief-copy"
+                @click="copyDetailedBrief"
+              >
+                <i class="fa-solid fa-copy"></i>
+                <span>{{ briefCopied ? (isVi ? 'ĐÃ SAO CHÉP' : 'COPIED') : (isVi ? 'SAO CHÉP BRIEF' : 'COPY BRIEF') }}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -670,7 +694,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLocale } from '~/composables/useLocale'
 import { useAnalytics } from '~/composables/useAnalytics'
@@ -800,12 +824,25 @@ const songCount = ref<number>(1)
 const addStems = ref<boolean>(false)
 const needRush = ref<boolean>(false)
 
-onMounted(() => {
-  const q = route.query.service as string | undefined
-  if (q && serviceCatalog.some(s => s.id === q)) {
-    selectedServiceId.value = q
-  }
-})
+const ADDON_STEMS_PRICE = 200000
+const ADDON_RUSH_PRICE = 300000
+
+function getDiscountRate(count: number): number {
+  if (count >= 3) return 0.15
+  if (count === 2) return 0.08
+  return 0
+}
+
+watch(
+  () => route.query.service,
+  (q) => {
+    const serviceId = Array.isArray(q) ? q[0] : q
+    if (serviceId && serviceCatalog.some(s => s.id === serviceId)) {
+      selectedServiceId.value = serviceId
+    }
+  },
+  { immediate: true }
+)
 
 const countOptions = [
   { value: 1, labelVi: '1 Bài (Single)', labelEn: '1 Track (Single)' },
@@ -821,42 +858,25 @@ const currentService = computed<ServiceItem>(() => {
 })
 
 // CALCULATION LOGIC
-const calculatedPrice = computed(() => {
-  const base = currentService.value.basePrice * songCount.value
-  let discounted = base
+const baseTotal = computed(() => currentService.value.basePrice * songCount.value)
 
-  if (songCount.value >= 3) {
-    discounted = base * 0.85 // 15% off
-  } else if (songCount.value === 2) {
-    discounted = base * 0.92 // 8% off
-  }
-
+const extrasTotal = computed(() => {
   let extras = 0
-  if (addStems.value) extras += 200000 * songCount.value
-  if (needRush.value) extras += 300000 * songCount.value
-
-  return Math.round(discounted + extras)
+  if (addStems.value) extras += ADDON_STEMS_PRICE * songCount.value
+  if (needRush.value) extras += ADDON_RUSH_PRICE * songCount.value
+  return extras
 })
 
 const discountSavings = computed(() => {
-  const base = currentService.value.basePrice * songCount.value
-  let discounted = base
+  return Math.round(baseTotal.value * getDiscountRate(songCount.value))
+})
 
-  if (songCount.value >= 3) {
-    discounted = base * 0.85
-  } else if (songCount.value === 2) {
-    discounted = base * 0.92
-  }
-
-  return Math.round(base - discounted)
+const calculatedPrice = computed(() => {
+  return baseTotal.value - discountSavings.value + extrasTotal.value
 })
 
 const rawOriginalPrice = computed(() => {
-  const base = currentService.value.basePrice * songCount.value
-  let extras = 0
-  if (addStems.value) extras += 200000 * songCount.value
-  if (needRush.value) extras += 300000 * songCount.value
-  return base + extras
+  return baseTotal.value + extrasTotal.value
 })
 
 const calculatedDays = computed(() => {
@@ -888,26 +908,13 @@ interface QuickPreset {
 
 const quickPresets: QuickPreset[] = [
   {
-    id: 'cover',
-    icon: 'fa-microphone-lines',
-    titleVi: 'Vocalist / Cover & TikTok',
-    titleEn: 'Vocalist / Cover & TikTok',
-    descVi: 'Mix & Master chuẩn Spotify -14 LUFS',
-    descEn: 'Spotify-ready vocal mix & master',
-    tag: 'Phổ biến nhất',
-    serviceId: 'mix-master',
-    count: 1,
-    stems: false,
-    rush: false
-  },
-  {
     id: 'composer',
     icon: 'fa-music',
     titleVi: 'Nhạc Sĩ / Sáng Tác Mới',
     titleEn: 'Songwriter / Custom Beat',
     descVi: 'Hoà âm độc quyền + Bàn giao Stems 24-bit',
     descEn: 'Exclusive custom beat & 24-bit stems',
-    tag: 'Độc quyền',
+    tag: 'Phổ biến nhất',
     serviceId: 'hoa-am',
     count: 1,
     stems: true,
@@ -916,14 +923,27 @@ const quickPresets: QuickPreset[] = [
   {
     id: 'full-artist',
     icon: 'fa-compact-disc',
-    titleVi: 'Artist Chuyên Nghiệp A-Z',
+    titleVi: 'Ra Bài Trọn Gói A-Z',
     titleEn: 'Pro Artist Single / EP',
-    descVi: 'Phối khí + Thu âm + Mix Master trọn gói',
-    descEn: 'Beat + studio recording + mix master',
-    tag: 'Tiết kiệm 30%',
+    descVi: 'Phối khí độc bản + Mix & Master + Phát hành 0đ',
+    descEn: 'Custom arrangement + mix master + free release',
+    tag: 'Tiết kiệm nhất',
     serviceId: 'combo-artist',
     count: 1,
     stems: true,
+    rush: false
+  },
+  {
+    id: 'cover',
+    icon: 'fa-sliders',
+    titleVi: 'Mix & Master Online',
+    titleEn: 'Online Mix & Master',
+    descVi: 'Mix & Master chuẩn Spotify -14 LUFS (48–72h)',
+    descEn: 'Spotify-ready vocal mix & master (48–72h)',
+    tag: 'Nhanh 48h',
+    serviceId: 'mix-master',
+    count: 1,
+    stems: false,
     rush: false
   }
 ]
@@ -1062,6 +1082,77 @@ const detailedZaloUrl = computed(() => {
 })
 
 const briefCopied = ref(false)
+const briefSubmitting = ref(false)
+const briefSubmitStatus = ref<'idle' | 'success'>('idle')
+const briefSubmitError = ref('')
+const runtimeConfig = useRuntimeConfig()
+const { getTrackingPayload } = useAnalytics()
+
+async function submitDetailedBrief() {
+  briefSubmitError.value = ''
+  briefSubmitStatus.value = 'idle'
+
+  if (!briefForm.name.trim()) {
+    briefSubmitError.value = isVi.value ? 'Vui lòng nhập họ tên hoặc nghệ danh trước khi gửi.' : 'Please enter your name or artist alias.'
+    return
+  }
+
+  const cleanPhone = briefForm.phone.replace(/[.\s-]/g, '').replace(/^\+84/, '0')
+  const phoneRegex = /^(0[35789]|84[35789])\d{8}$/
+  if (!briefForm.phone.trim() || !phoneRegex.test(cleanPhone)) {
+    briefSubmitError.value = isVi.value ? 'Vui lòng nhập số điện thoại / Zalo hợp lệ.' : 'Please enter a valid phone / Zalo number.'
+    return
+  }
+
+  briefSubmitting.value = true
+  const payload = {
+    name: briefForm.name.trim(),
+    phone: cleanPhone,
+    email: '',
+    service: selectedServiceId.value,
+    message: detailedBriefText.value,
+    source: 'build-project-brief',
+    ...getTrackingPayload()
+  }
+
+  try {
+    const res = await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    if (res.ok) {
+      briefSubmitStatus.value = 'success'
+      trackCta('Submit Detailed Brief Direct')
+      return
+    }
+    throw new Error('Primary API failed')
+  } catch {
+    try {
+      const formspreeEndpoint = runtimeConfig.public?.formspreeEndpoint as string | undefined
+      if (formspreeEndpoint) {
+        const fbRes = await fetch(formspreeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        if (fbRes.ok) {
+          briefSubmitStatus.value = 'success'
+          trackCta('Submit Detailed Brief Formspree')
+          return
+        }
+      }
+    } catch {
+      // Fall through to error message
+    }
+    briefSubmitError.value = isVi.value
+      ? 'Chưa thể gửi tự động lúc này. Bạn có thể bấm nút "Gửi qua Zalo" ngay bên cạnh để gửi trực tiếp.'
+      : 'Unable to submit automatically right now. Please use the "Send via Zalo" button beside it.'
+  } finally {
+    briefSubmitting.value = false
+  }
+}
+
 async function copyDetailedBrief() {
   if (import.meta.client) {
     try {
@@ -1090,10 +1181,10 @@ function trackEstimatorAction(action: string) {
 
 // SEO & META TAGS
 useSeoMeta({
-  title: 'Dự Toán Chi Phí Dự Án & Báo Giá Thu Âm Tức Thì | XKProduction',
-  description: 'Công cụ dự toán chi phí âm nhạc tức thì trong 10 giây và lập hồ sơ sản xuất tại XKProduction. Báo giá minh bạch cho Thu âm, Hoà âm phối khí, Mix & Master, Quay MV Studio.',
-  ogTitle: 'Dự Toán Chi Phí Dự Án & Báo Giá Thu Âm | XKProduction',
-  ogDescription: 'Công cụ dự toán chi phí âm nhạc tức thì trong 10 giây và lập hồ sơ sản xuất tại XKProduction. Chuẩn phát hành số -14 LUFS.',
+  title: 'Dự Toán Chi Phí Hoà Âm Phối Khí, Mix & Master, Live Sound | XKProduction',
+  description: 'Công cụ dự toán chi phí tức thì trong 10 giây và gửi hồ sơ sản xuất trực tiếp tại XKProduction. Báo giá minh bạch cho Hoà âm phối khí (Arranger), Mix & Master, Live Sound sự kiện.',
+  ogTitle: 'Dự Toán Chi Phí Hoà Âm Phối Khí, Mix & Master, Live Sound | XKProduction',
+  ogDescription: 'Công cụ dự toán chi phí âm nhạc tức thì trong 10 giây và gửi hồ sơ sản xuất trực tiếp tại XKProduction. Chuẩn phát hành số -14 LUFS.',
   ogImage: 'https://xkproduction.com/images/Xkpreviewnew.png',
   ogUrl: 'https://xkproduction.com/build-project',
   twitterCard: 'summary_large_image',
@@ -1102,13 +1193,65 @@ useSeoMeta({
 
 useSchemaOrg([
   defineWebPage({
-    name: 'Dự Toán Chi Phí Dự Án & Báo Giá Thu Âm - XKProduction',
-    description: 'Công cụ tính toán chi phí thu âm, hoà âm phối khí, mix & master trực tuyến tại XKProduction.'
+    name: 'Dự Toán Chi Phí Hoà Âm Phối Khí, Mix & Master, Live Sound - XKProduction',
+    description: 'Công cụ tính toán chi phí hoà âm phối khí, mix & master và live sound trực tuyến tại XKProduction.'
   })
 ])
 </script>
 
 <style scoped>
+.brief-feedback-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.brief-feedback-banner.is-success {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+.brief-feedback-banner.is-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+.brief-feedback-banner i {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+}
+.brief-feedback-banner p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
+.btn-brief-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #090b10;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.btn-brief-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+.btn-brief-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 .build-project-page {
   padding-top: clamp(6.5rem, 12vw, 9.5rem);
   padding-bottom: 6rem;

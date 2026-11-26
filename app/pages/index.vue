@@ -3,6 +3,24 @@
     <!-- 01 & 02: HERO CINEMATIC -->
     <XKHeroCinematic />
 
+    <!-- 02B: HEAR THE DIFFERENCE (SIGNATURE A/B SLIDER — MOVED TO TOP FOR INSTANT PROOF) -->
+    <section class="section-block ab-section">
+      <div class="editorial-container">
+        <div class="section-title-centered text-center">
+          <span class="badge-v2 teal">{{ isVi ? 'SO SÁNH TRỰC TIẾP · BEFORE / AFTER' : 'DIRECT COMPARISON · BEFORE / AFTER' }}</span>
+          <h2 class="editorial-heading">{{ isVi ? 'Nghe Thử Khác Biệt: Bản Mộc & Bản Master Hoàn Thiện' : 'Listen: Raw Track vs. Mastered Production' }}</h2>
+          <p class="section-subtitle">
+            {{ isVi
+              ? 'Kéo thanh trượt qua lại để nghe trực tiếp sự khác biệt sau khi được hoà âm phối khí, cân chỉnh dải tần và mix & master chuẩn phát hành -14 LUFS.'
+              : 'Drag the fader back and forth to hear the difference after bespoke arrangement, mixing, and -14 LUFS streaming mastering.'
+            }}
+          </p>
+        </div>
+
+        <XKAudioCompare />
+      </div>
+    </section>
+
     <!-- 03: SELECTED WORK (EDITORIAL ASYMMETRIC GRID) -->
     <section class="section-block work-section">
       <div class="editorial-container">
@@ -73,15 +91,15 @@
         <div class="section-title-header">
           <div>
             <span class="badge-v2 amber">{{ isVi ? 'NĂNG LỰC CỐT LÕI' : 'CORE SERVICES' }}</span>
-            <h2 class="editorial-heading">{{ isVi ? 'Dịch Vụ Sản Xuất Âm Nhạc, Phối Khí & Sound Light' : 'Music Production, Arrangement & Sound Light Services' }}</h2>
+            <h2 class="editorial-heading">{{ isVi ? 'Hoà Âm Phối Khí · Mix & Master · Sản Xuất Trọn Gói' : 'Arrangement · Mix & Master · Full Production' }}</h2>
           </div>
           <NuxtLink to="/services" class="link-arrow-v2">
-            <span>{{ isVi ? 'Xem Bảng Giá & Dịch Vụ' : 'View All Services' }}</span>
+            <span>{{ isVi ? 'Xem Tất Cả 7 Dịch Vụ & Bảng Giá' : 'View All 7 Services' }}</span>
             <i class="fa-solid fa-arrow-right"></i>
           </NuxtLink>
         </div>
 
-        <XKCapabilityMatrix :capabilities="capabilities" />
+        <XKCapabilityMatrix :capabilities="featuredCapabilities" />
       </div>
     </section>
 
@@ -134,13 +152,13 @@
 
             <!-- RIGHT STORYTELLING -->
             <div class="case-content-wrap">
-              <span class="badge-v2 amber">{{ isVi ? 'BÀI THU TIÊU BIỂU' : 'FEATURED PRODUCTION' }}</span>
+              <span class="badge-v2 amber">{{ isVi ? 'TÁC PHẨM PHỐI KHÍ TIÊU BIỂU' : 'FEATURED ARRANGEMENT' }}</span>
               <h3 class="case-title">Nhật Kí Của Mẹ — Mai Linh (Cover)</h3>
-              <p class="case-artist text-meta-mono">{{ isVi ? 'HOÀ ÂM: XKPROD FT LACANH · THU ÂM & MIX MASTER: XKPRODUCTION' : 'ARRANGEMENT: XKPROD FT LACANH · RECORDING & MIX MASTER: XKPRODUCTION' }}</p>
+              <p class="case-artist text-meta-mono">{{ isVi ? 'HOÀ ÂM PHỐI KHÍ: XKPROD FT LACANH · MIX & MASTER: XKPRODUCTION' : 'ARRANGEMENT: XKPROD FT LACANH · MIX & MASTER: XKPRODUCTION' }}</p>
               <p class="case-desc">
                 {{ isVi
-                  ? 'Bản cover giàu cảm xúc về mẹ với phần đệm đàn piano mộc mạc và dàn dây ấm áp. Giọng hát của ca sĩ Mai Linh được thu âm và xử lý tự nhiên, giữ trọn sự mộc mạc và tình cảm chân thành gửi đến người nghe.'
-                  : 'An emotional cover featuring intimate acoustic grand piano and warm orchestral strings. Vocals were tracked and processed naturally to preserve raw, authentic maternal emotion.'
+                  ? 'Bản phối giàu cảm xúc với phần đệm đàn piano mộc mạc và dàn dây ấm áp. Phần mix & master xử lý giọng hát tự nhiên, giữ trọn sự mộc mạc và tình cảm chân thành gửi đến người nghe.'
+                  : 'An emotional arrangement featuring intimate acoustic grand piano and warm orchestral strings. Vocals were mixed and mastered naturally to preserve raw, authentic emotion.'
                 }}
               </p>
 
@@ -166,24 +184,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 07: HEAR THE DIFFERENCE (SIGNATURE A/B SLIDER) -->
-    <section class="section-block ab-section">
-      <div class="editorial-container">
-        <div class="section-title-centered text-center">
-          <span class="badge-v2 teal">{{ isVi ? 'SO SÁNH TRỰC TIẾP' : 'DIRECT COMPARISON' }}</span>
-          <h2 class="editorial-heading">{{ isVi ? 'Trải Nghiệm: Bản Thu Mộc & Bản Master Hoàn Thiện' : 'Listen: Raw Vocal vs. Mastered Track' }}</h2>
-          <p class="section-subtitle">
-            {{ isVi
-              ? 'Kéo thanh trượt qua lại để cảm nhận sự khác biệt rõ nét giữa bản thu mộc ban đầu và tác phẩm sau khi được cân chỉnh dải tần, hoà âm và master chuyên sâu.'
-              : 'Drag the fader back and forth to hear the difference between raw microphone takes and the final polished master.'
-            }}
-          </p>
-        </div>
-
-        <XKAudioCompare />
       </div>
     </section>
 
@@ -284,8 +284,8 @@
       <div class="editorial-container">
         <div class="section-title-header">
           <div>
-            <span class="badge-v2 teal">{{ isVi ? 'CHIA SẺ KINH NGHIỆM' : 'STUDIO TIPS' }}</span>
-            <h2 class="editorial-heading">{{ isVi ? 'Kinh Nghiệm Thu Âm & Làm Nhạc Thực Tế' : 'Practical Recording & Music Production Tips' }}</h2>
+            <span class="badge-v2 teal">{{ isVi ? 'CHIA SẺ KINH NGHIỆM' : 'PRODUCTION TIPS' }}</span>
+            <h2 class="editorial-heading">{{ isVi ? 'Kinh Nghiệm Phối Khí & Mix Master Thực Tế' : 'Practical Arranging & Mixing Tips' }}</h2>
           </div>
           <NuxtLink to="/journal" class="link-arrow-v2">
             <span>{{ isVi ? 'Tất Cả Bài Viết' : 'All Articles' }}</span>
@@ -345,11 +345,11 @@
       <div class="editorial-container">
         <div class="start-cta-card matte-card text-center">
           <span class="badge-v2 amber">{{ isVi ? 'BẮT ĐẦU DỰ ÁN' : 'READY TO CREATE?' }}</span>
-          <h2 class="start-cta-title">{{ isVi ? 'Bạn Cần Sản Xuất Âm Nhạc, Phối Khí Hay Setup Sound & Light?' : 'Need Music Production, Arranging or Sound & Light Staging?' }}</h2>
+          <h2 class="start-cta-title">{{ isVi ? 'Bạn Đang Có Giai Điệu Cần Phối Khí Hay Bản Thu Cần Mix Master?' : 'Have a Melody to Arrange or a Track to Mix & Master?' }}</h2>
           <p class="start-cta-desc">
             {{ isVi
-              ? 'Dù bạn cần sản xuất bài hát trọn gói, phối khí cho sáng tác mới, hay setup hệ thống âm thanh ánh sáng chuyên nghiệp cho sự kiện, hãy nhắn ngay cho chúng tôi để được tư vấn phương án tối ưu nhất.'
-              : 'Whether you need full-service music production, bespoke arranging for your track, or professional sound & light staging for your event, contact us today for the best solution.'
+              ? 'Đừng ngại nếu bạn mới chỉ có bản ngân nga ghi âm bằng điện thoại. Cứ gửi qua Zalo hoặc để lại thông tin — Kiệt trực tiếp nghe thử, góp ý hướng phối khí và báo giá minh bạch miễn phí.'
+              : 'Even if you only have a rough phone voice memo, send it over — Kiet will personally review it, suggest an arrangement direction, and give you a transparent quote for free.'
             }}
           </p>
 
@@ -391,6 +391,15 @@ function startSpotlightVideo() {
   isSpotlightVideoActive.value = true
 }
 
+const CORE_HOME_CAPABILITY_SLUGS = ['music-production', 'creative-sound', 'project-production', 'commercial-audio']
+const featuredCapabilities = computed(() => {
+  const list = capabilities.value || []
+  const core = CORE_HOME_CAPABILITY_SLUGS
+    .map(slug => list.find(c => c.slug === slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+  return core.length ? core : list.slice(0, 4)
+})
+
 const journalPosts = computed(() => allBlogPosts.slice(0, 3))
 
 const testimonials = [
@@ -418,10 +427,10 @@ const testimonials = [
 ]
 
 useSeoMeta({
-  title: 'XKProduction — Sản Xuất Âm Nhạc, Hoà Âm Phối Khí & Sound Light Chuyên Nghiệp',
-  description: 'XKProduction — Đơn vị sản xuất âm nhạc chuyên nghiệp, hoà âm phối khí sáng tạo độc bản và cung cấp giải pháp Sound & Light sân khấu, sự kiện chuyên nghiệp tại TP.HCM & toàn quốc.',
-  ogTitle: 'XKProduction — Music Production, Arrangement & Sound Light',
-  ogDescription: 'Sản xuất âm nhạc, Hoà âm phối khí độc bản, Mix & Master chuẩn Spotify và giải pháp Sound & Light sự kiện chuyên nghiệp. Hotline: 0355.356.294',
+  title: 'XKProduction — Hoà Âm Phối Khí (Arranger), Mixing & Mastering Chuyên Nghiệp',
+  description: 'XKProduction — Chuyên sâu Hoà âm phối khí (Arranger) độc bản, Mixing & Mastering chuẩn phát hành (-14 LUFS) và Sản xuất âm nhạc trọn gói online toàn quốc & TP.HCM.',
+  ogTitle: 'XKProduction — Hoà Âm Phối Khí (Arranger) & Mixing Mastering',
+  ogDescription: 'Chỉ cần một đoạn ngân nga từ điện thoại — Kiệt biến nó thành bản phối độc bản & bản master chuẩn Spotify. 2,000+ dự án. Zalo/Hotline: 0355.356.294',
   ogImage: 'https://xkproduction.com/images/Xkpreviewnew.png',
   ogType: 'website',
   ogUrl: 'https://xkproduction.com'

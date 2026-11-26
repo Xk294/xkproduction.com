@@ -23,10 +23,10 @@ const BASE_URL = 'https://xkproduction.com'
 // Global SEO Meta Tags with Open Graph & Twitter Cards defaults
 useSeoMeta({
   titleTemplate: (titleChunk) => {
-    return titleChunk ? `${titleChunk}` : 'XKProduction - Phòng Thu Âm Chuyên Nghiệp | Mixing | Mastering | Quay MV/TVC | Sản Xuất Âm Nhạc';
+    return titleChunk ? `${titleChunk}` : 'XKProduction — Hoà Âm Phối Khí (Arranger) | Mixing & Mastering | Sản Xuất Âm Nhạc';
   },
-  description: 'XKProduction — Music production cho nghệ sĩ muốn bản phối nghe đắt tiền, rõ, và đúng chất. Hoà âm phối khí, mix & master chuẩn Spotify, thu âm chuyên nghiệp. 2000+ dự án. Hotline: 0355.356.294',
-  keywords: 'XKProduction, xkproduction.com, phòng thu âm, phòng thu âm chuyên nghiệp, phòng thu âm Thủ Đức, phòng thu âm TP.HCM, phòng thu âm Hồ Chí Minh, thu âm bài hát, thu âm bài hát giá bao nhiêu, hoà âm phối khí, hoà âm phối khí online, mix master, mix master giá rẻ, mixing mastering, sản xuất âm nhạc, quay mv, quay tvc, sân khấu sự kiện, âm thanh ánh sáng, cho thuê âm thanh, cho thuê ánh sáng, live band, sound light, studio thủ đức, studio hcm, phòng thu uy tín, bảng giá thu âm, nhạc sĩ, music producer',
+  description: 'XKProduction — Chuyên sâu Hoà Âm Phối Khí (Arranger) độc bản & Mix Master chuẩn phát hành (-14 LUFS). Chỉ cần gửi bản ngân nga điện thoại, Kiệt đồng hành từ bản phối đến lúc ra bài. 2,000+ dự án. Zalo/Hotline: 0355.356.294',
+  keywords: 'XKProduction, xkproduction.com, hoà âm phối khí, hoà âm phối khí online, arranger, làm beat độc quyền, mix master, mix master online, mixing mastering, sản xuất âm nhạc, music producer, phối nhạc theo yêu cầu, mix giọng hát tự nhiên, bảng giá hoà âm phối khí, bảng giá mix master, âm thanh ánh sáng sự kiện, phòng thu âm Thủ Đức',
   author: 'XKProduction - Nguyễn Xuân Kiệt',
   ogSiteName: 'XKProduction',
   ogLocale: 'vi_VN',
@@ -64,7 +64,7 @@ useSchemaOrg([
     url: 'https://xkproduction.com',
     logo: 'https://xkproduction.com/logo.png',
     image: 'https://xkproduction.com/images/Xkpreviewnew.png',
-    description: 'Phòng thu âm & media production chuyên nghiệp tại TP. Hồ Chí Minh | Hoà âm phối khí | Mix & Master | Sound & Light | Đào tạo Music Producer.',
+    description: 'Đơn vị chuyên sâu Hoà Âm Phối Khí (Arranger), Mixing & Mastering chuẩn phát hành và Sản Xuất Âm Nhạc trọn gói tại TP. Hồ Chí Minh & nhận làm online toàn quốc.',
     telephone: '+84355356294',
     email: 'nguyenxuankiet294@gmail.com',
     foundingDate: '2019',
@@ -94,7 +94,7 @@ useSchemaOrg([
   defineWebSite({
     name: 'XKProduction',
     url: 'https://xkproduction.com',
-    description: 'Phòng thu âm & media production chuyên nghiệp tại TP. Hồ Chí Minh | Sound & Light | Đào tạo Music Producer.',
+    description: 'Hoà Âm Phối Khí (Arranger), Mixing & Mastering và Sản Xuất Âm Nhạc chuyên nghiệp tại TP. Hồ Chí Minh & online toàn quốc.',
     inLanguage: 'vi-VN',
     potentialAction: {
       '@type': 'SearchAction',

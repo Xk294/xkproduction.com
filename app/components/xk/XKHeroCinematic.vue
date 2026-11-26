@@ -10,8 +10,8 @@
       <!-- METADATA HEADER STRIP -->
       <div class="hero-top-meta">
         <div class="meta-left">
-          <span class="badge-v2 amber">{{ isVi ? 'SẢN XUẤT ÂM NHẠC & SỰ KIỆN' : 'MUSIC PRODUCTION & EVENTS' }}</span>
-          <span class="text-meta-mono meta-geo">{{ isVi ? 'THỦ ĐỨC, TP.HCM · SẢN XUẤT & SOUND LIGHT · TỪ 2019' : 'VIETNAM · PRODUCTION / SOUND & LIGHT · EST. 2019' }}</span>
+          <span class="badge-v2 amber">{{ isVi ? 'ARRANGER · HOÀ ÂM PHỐI KHÍ · MIX & MASTER' : 'ARRANGEMENT · MIXING · MASTERING' }}</span>
+          <span class="text-meta-mono meta-geo">{{ isVi ? 'NHẬN LÀM ONLINE TOÀN QUỐC · THỦ ĐỨC, TP.HCM · TỪ 2019' : 'ONLINE NATIONWIDE · HO CHI MINH CITY · EST. 2019' }}</span>
         </div>
         <div class="studio-live-indicator">
           <span class="pulse-dot" :class="{ 'is-live': isPlaying }"></span>
@@ -29,18 +29,18 @@
       <div class="hero-title-block">
         <h1 class="hero-manifesto-title">
           <template v-if="isVi">
-            <span class="hero-title-lead">Sản Xuất Âm Nhạc • Sound & Lighting</span>
-            <span class="hero-title-statement text-gold-gradient">Mỗi track đều bắt đầu từ sự yên tĩnh, và kết thúc bằng chất lượng.</span>
+            <span class="hero-title-lead">Hoà Âm Phối Khí (Arranger) • Mix &amp; Master</span>
+            <span class="hero-title-statement text-gold-gradient">Chỉ cần một đoạn ngân nga từ điện thoại — Kiệt biến nó thành bản nhạc hoàn chỉnh.</span>
           </template>
           <template v-else>
-            <span class="hero-title-lead">Music Production • Sound & Light</span>
-            <span class="hero-title-statement text-gold-gradient">Every track begins with silence, and concludes with quality.</span>
+            <span class="hero-title-lead">Music Arrangement • Mixing &amp; Mastering</span>
+            <span class="hero-title-statement text-gold-gradient">Start with a simple phone voice memo — we turn it into a release-ready record.</span>
           </template>
         </h1>
         <p class="hero-manifesto-desc">
           {{ isVi
-            ? 'XKProduction chuyên sâu 3 lĩnh vực cốt lõi: Sản xuất âm nhạc bài bản, Hoà âm phối khí độc bản và Cung cấp giải pháp Sound & Light (Âm thanh & Ánh sáng) chuyên nghiệp cho sân khấu, sự kiện.'
-            : 'XKProduction specializes in 3 core pillars: end-to-end Music Production, bespoke Music Arrangement, and professional Sound & Light staging solutions for live events.'
+            ? 'Không cần biết nhạc lý hay thiết bị phức tạp. XKProduction chuyên sâu Hoà âm phối khí độc bản theo đúng màu giọng và Mix & Master chuẩn phát hành (-14 LUFS) — nhận làm online toàn quốc, chỉnh sửa đến khi bạn thật sự ưng ý.'
+            : 'No music theory or complex gear required. XKProduction specializes in bespoke Music Arrangement tailored to your voice and streaming-ready Mix & Master (-14 LUFS) — online worldwide with revisions until you love it.'
           }}
         </p>
       </div>
@@ -48,13 +48,13 @@
       <!-- HERO ACTIONS & METRICS ROW -->
       <div class="hero-action-split">
         <div class="hero-primary-ctas">
-          <NuxtLink to="/work" class="btn-hero-primary">
-            <span>{{ isVi ? 'DANH MỤC TÁC PHẨM' : 'EXPLORE WORK' }}</span>
+          <NuxtLink to="/build-project" class="btn-hero-primary">
+            <span>{{ isVi ? 'DỰ TOÁN & BÁO GIÁ NHANH' : 'GET INSTANT ESTIMATE' }}</span>
             <i class="fa-solid fa-arrow-right"></i>
           </NuxtLink>
 
           <NuxtLink to="/start-a-project" class="btn-hero-secondary">
-            <span>{{ isVi ? 'LIÊN HỆ ĐẶT LỊCH' : 'BOOK A SESSION' }}</span>
+            <span>{{ isVi ? 'GỬI DEMO TƯ VẤN MIỄN PHÍ' : 'FREE DEMO REVIEW' }}</span>
           </NuxtLink>
 
           <button
@@ -97,7 +97,7 @@
           </div>
           <div class="header-bar-right">
             <span class="spec-hardware text-meta-mono">MIDAS M32R · GENELEC SAM · DAW PRO TOOLS</span>
-            <span class="spec-status text-meta-mono">{{ isPlaying ? (isVi ? '● ĐANG PHÁT DEMO' : '● DEMO PLAYING') : (isVi ? '● SẴN SÀNG NHẬN DỰ ÁN' : '● REC READY') }}</span>
+            <span class="spec-status text-meta-mono">{{ isPlaying ? (isVi ? '● ĐANG PHÁT DEMO' : '● DEMO PLAYING') : (isVi ? '● SẴN SÀNG NHẬN DỰ ÁN' : '● BOOKING OPEN') }}</span>
           </div>
         </div>
 
