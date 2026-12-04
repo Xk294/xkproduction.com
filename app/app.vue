@@ -40,10 +40,75 @@ useSeoMeta({
   twitterImage: 'https://xkproduction.com/images/Xkpreviewnew.png',
 })
 
-// Add canonical URL + hreflang per page (page-level JSON-LD handled by each page)
+// Add canonical URL + hreflang + global JSON-LD (Organization + WebSite) per page
 useHead(() => {
   const cleanPath = route.path.replace(/\/$/, '')
   const currentUrl = `${BASE_URL}${cleanPath}`
+
+  const globalGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${BASE_URL}/#organization`,
+        name: 'XKProduction',
+        alternateName: ['XK Production', 'XKStudio', 'xkproduction', 'xkproduction.com'],
+        url: BASE_URL,
+        logo: `${BASE_URL}/logo.png`,
+        image: `${BASE_URL}/images/Xkpreviewnew.png`,
+        description: 'Đơn vị chuyên sâu Hoà Âm Phối Khí (Arranger), Mixing & Mastering chuẩn phát hành và Sản Xuất Âm Nhạc trọn gói tại TP. Hồ Chí Minh & nhận làm online toàn quốc.',
+        telephone: '+84355356294',
+        email: 'nguyenxuankiet294@gmail.com',
+        foundingDate: '2019',
+        legalName: 'XKProduction - Nguyễn Xuân Kiệt',
+        knowsAbout: [
+          'Hoà âm phối khí',
+          'Music Production',
+          'Mixing và Mastering',
+          'Thu âm bài hát',
+          'Đào tạo Music Producer',
+          'Live Sound sự kiện',
+          'Sản xuất nhạc quảng cáo TVC'
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Thủ Đức',
+          addressLocality: 'Thủ Đức',
+          addressRegion: 'Thành phố Hồ Chí Minh',
+          postalCode: '700000',
+          addressCountry: 'VN'
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+84355356294',
+          contactType: 'customer service',
+          availableLanguage: 'Vietnamese',
+          areaServed: 'VN'
+        },
+        sameAs: [
+          'https://www.facebook.com/ngxkiet',
+          'https://www.youtube.com/@Xkstudio29',
+          'https://www.tiktok.com/@xkstudio',
+          'https://zalo.me/0355356294'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${BASE_URL}/#website`,
+        name: 'XKProduction',
+        alternateName: ['XK Production', 'xkproduction.com'],
+        url: BASE_URL,
+        description: 'Hoà Âm Phối Khí (Arranger), Mixing & Mastering và Sản Xuất Âm Nhạc chuyên nghiệp tại TP. Hồ Chí Minh & online toàn quốc.',
+        inLanguage: 'vi-VN',
+        publisher: { '@id': `${BASE_URL}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: 'https://xkproduction.com/faq?q={search_term_string}',
+          'query-input': 'required name=search_term_string'
+        }
+      }
+    ]
+  }
 
   return {
     link: [
@@ -53,6 +118,13 @@ useHead(() => {
     ],
     meta: [
       { name: 'msvalidate.01', content: 'F3F91F78FD04BB3AA39A2E05D8E3A6A3' },
+    ],
+    script: [
+      {
+        key: 'ld-global-org',
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(globalGraph),
+      },
     ],
   }
 })

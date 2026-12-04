@@ -1,3 +1,14 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
+const journalDir = path.resolve(process.cwd(), 'public/data/journal')
+const journalSlugs = fs.existsSync(journalDir)
+  ? fs.readdirSync(journalDir)
+      .filter((file) => file.endsWith('.json') && file !== 'index.json')
+      .map((file) => file.replace(/\.json$/, ''))
+      .sort()
+  : []
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2026-04-17',
@@ -151,26 +162,12 @@ export default defineNuxtConfig({
           { loc: 'https://xkproduction.com/images/blog-mix-master.jpg', title: 'Mix Master là gì', caption: 'Hướng dẫn mixing và mastering' }
         ]
       },
-      { loc: '/journal/hoc-lam-nhac-producer-online-1-kem-1', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/phat-hanh-nhac-len-spotify-apple-music-youtube', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/san-xuat-nhac-quang-cao-tvc-jingle-thuong-hieu', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/thu-am-tai-nha-gui-mix-online-chuan-phong-thu', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/phong-thu-am-thu-duc-tphcm-uy-tin', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/gia-hoa-am-phoi-khi-2026', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/thue-am-thanh-anh-sang-live-sound-su-kien-tphcm', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/san-xuat-nhat-ki-cua-me-mai-linh', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/thu-am-gia-2026', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/phong-thu-am-binh-phuoc', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/mix-master-huong-dan', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/hoa-am-phoi-khi-online', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/vocal-tuning-va-vocal-production-la-gi', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/chuan-bi-truoc-khi-den-phong-thu-am', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/thu-am-binh-phuoc-dia-chi-uy-tin', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/ky-am-bai-hat-va-soan-sheet-nhac-chuyen-nghiep', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/mix-vocal-cover-nghe-sang-hon', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
-      { loc: '/journal/live-sound-cho-su-kien-nho', priority: 0.8, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      ...journalSlugs.map((slug) => ({
+        loc: `/journal/${slug}`,
+        priority: 0.9,
+        changefreq: 'monthly' as const,
+        lastmod: new Date().toISOString().split('T')[0],
+      })),
       { loc: '/build-project', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/start-a-project', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
     ],
@@ -298,26 +295,7 @@ export default defineNuxtConfig({
         '/services/ki-am',
         '/production',
         '/journal',
-        '/journal/hoc-lam-nhac-producer-online-1-kem-1',
-        '/journal/phat-hanh-nhac-len-spotify-apple-music-youtube',
-        '/journal/san-xuat-nhac-quang-cao-tvc-jingle-thuong-hieu',
-        '/journal/thu-am-tai-nha-gui-mix-online-chuan-phong-thu',
-        '/journal/phong-thu-am-thu-duc-tphcm-uy-tin',
-        '/journal/gia-hoa-am-phoi-khi-2026',
-        '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac',
-        '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music',
-        '/journal/thue-am-thanh-anh-sang-live-sound-su-kien-tphcm',
-        '/journal/san-xuat-nhat-ki-cua-me-mai-linh',
-        '/journal/thu-am-gia-2026',
-        '/journal/phong-thu-am-binh-phuoc',
-        '/journal/mix-master-huong-dan',
-        '/journal/hoa-am-phoi-khi-online',
-        '/journal/vocal-tuning-va-vocal-production-la-gi',
-        '/journal/chuan-bi-truoc-khi-den-phong-thu-am',
-        '/journal/thu-am-binh-phuoc-dia-chi-uy-tin',
-        '/journal/ky-am-bai-hat-va-soan-sheet-nhac-chuyen-nghiep',
-        '/journal/mix-vocal-cover-nghe-sang-hon',
-        '/journal/live-sound-cho-su-kien-nho',
+        ...journalSlugs.map((slug) => `/journal/${slug}`),
         '/build-project',
         '/start-a-project',
       ],

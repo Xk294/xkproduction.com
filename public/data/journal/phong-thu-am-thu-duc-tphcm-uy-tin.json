@@ -48,10 +48,12 @@
       ],
       "bullets": [
         "Chốt tone dễ hát trước buổi thu: Hạ hoặc nâng 1-2 nửa cung giúp bạn hát đoạn cao trào thoải mái, không bị gồng cổ hay hụt hơi.",
-        "Làm nóng giọng 10 phút đầu: Trò chuyện thoải mái và hát nháp 1 lượt để làm quen âm thanh tai nghe trước khi bước vào các lượt thu chính thức.",
-        "Xem thêm checklist chuẩn bị sức khỏe và luyện tập tại bài viết /journal/chuan-bi-truoc-khi-den-phong-thu-am."
+        "Làm nóng giọng 10 phút đầu: Trò chuyện thoải mái và hát nháp 1 lượt để làm quen âm thanh tai nghe trước khi bước vào các lượt thu chính thức."
       ],
-      "quote": "Một buổi thu thành công không phải buổi thu nhanh nhất, mà là buổi thu giúp bạn bước ra ngoài với nụ cười tự hào khi nghe lại chính giọng hát của mình."
+      "quote": "Một buổi thu thành công không phải buổi thu nhanh nhất, mà là buổi thu giúp bạn bước ra ngoài với nụ cười tự hào khi nghe lại chính giọng hát của mình.",
+      "links": [
+        { "label": "Xem checklist chuẩn bị trước khi đến phòng thu", "to": "/journal/chuan-bi-truoc-khi-den-phong-thu-am" }
+      ]
     },
     {
       "id": "trai-nghiem-thu-am-tai-xkproduction-thu-duc",
@@ -66,7 +68,11 @@
         "Bàn giao trọn quyền sở hữu 100%: Bạn toàn quyền đăng tải YouTube, Spotify, TikTok, biểu diễn hoặc làm quà tặng mà không bị ràng buộc bản quyền.",
         "Dễ dàng nâng cấp lên gói Hoà âm phối khí độc quyền hoặc quay MV nếu bạn muốn ra mắt sản phẩm chỉn chu hơn."
       ],
-      "callout": "Lần đầu đi thu và chưa biết chọn gói nào hay sợ hát không tốt? Nhắn Zalo hoặc xem chi tiết các gói minh bạch tại trang /thu-am và /build-project — Producer Kiệt tư vấn chọn tone và gói thu hoàn toàn miễn phí trước khi bạn đặt lịch."
+      "callout": "Lần đầu đi thu và chưa biết chọn gói nào hay sợ hát không tốt? Nhắn Zalo hoặc xem chi tiết các gói thu âm minh bạch — Producer Kiệt tư vấn chọn tone và gói thu hoàn toàn miễn phí trước khi bạn đặt lịch.",
+      "links": [
+        { "label": "Xem bảng giá & gói Thu Âm Thủ Đức", "to": "/thu-am" },
+        { "label": "Dự toán chi phí dự án", "to": "/build-project" }
+      ]
     },
     {
       "id": "dat-lich-thu-am-tai-xkproduction-nhu-the-nao",
@@ -75,7 +81,7 @@
         "Đặt lịch trước giúp phòng thu chuẩn bị sẵn beat đúng tone giọng của bạn, tiết kiệm tối đa thời gian chờ đợi khi bạn đến nơi."
       ],
       "bullets": [
-        "Bước 1 - Gửi tên bài hát hoặc bản beat: Nhắn tin qua Zalo hoặc điền form tại trang /thu-am để studio kiểm tra chất lượng beat và tư vấn tone phù hợp.",
+        "Bước 1 - Gửi tên bài hát hoặc bản beat: Nhắn tin qua Zalo hoặc điền form đặt lịch để studio kiểm tra chất lượng beat và tư vấn tone phù hợp.",
         "Bước 2 - Chọn khung giờ thoải mái: Đặt lịch hẹn linh hoạt theo thời gian rảnh của bạn để đảm bảo sức khỏe và tinh thần tốt nhất khi bước vào phòng thu.",
         "Bước 3 - Thu âm và nhận thành phẩm: Thu âm cùng Producer Kiệt trong không gian riêng tư, nghe thử bản mix êm tai và nhận file WAV/MP3 chất lượng cao đúng hẹn."
       ]

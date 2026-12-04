@@ -60,12 +60,15 @@
       "heading": "4. Vì sao nhiều bản tự thu bị nhỏ tiếng hoặc vỡ âm khi lên nền tảng số?",
       "body": [
         "Spotify, Apple Music và YouTube đều áp dụng thuật toán chuẩn hóa âm lượng (Loudness Normalization) để người nghe không bị giật mình khi chuyển bài. Nếu bạn cố nén limiter quá gắt khiến bài hát mất độ động (dynamic range), nền tảng vẫn tự động hạ âm lượng xuống mức chuẩn, khiến bản nhạc nghe mỏng, bí và thiếu sức sống hơn hẳn các bài chuyên nghiệp.",
-        "Ngược lại, nếu dải trầm (sub-bass) không được kiểm soát chặt hoặc đỉnh sóng vượt ngưỡng True Peak, bộ mã hóa nén dữ liệu (AAC/Ogg Vorbis) của nền tảng sẽ tạo ra tiếng rè lẹt xẹt ở những đoạn điệp khúc cao trào. Bạn có thể đọc sâu hơn về thông số kỹ thuật tại bài viết /journal/dich-vu-mix-master-online-chuan-spotify-apple-music."
+        "Ngược lại, nếu dải trầm (sub-bass) không được kiểm soát chặt hoặc đỉnh sóng vượt ngưỡng True Peak, bộ mã hóa nén dữ liệu (AAC/Ogg Vorbis) của nền tảng sẽ tạo ra tiếng rè lẹt xẹt ở những đoạn điệp khúc cao trào."
       ],
       "bullets": [
         "Kiểm soát dải trầm gọn gàng: Cắt bỏ tần số siêu trầm thừa dưới 30Hz để không lãng phí headroom.",
         "Giữ độ động tự nhiên: Không ép limiter đến mức méo tiếng chỉ để chạy đua âm lượng.",
         "Kiểm tra tương thích mono và loa điện thoại: Đa số người nghe khám phá bài mới qua loa điện thoại hoặc tai nghe phổ thông trước khi mở trên dàn loa lớn."
+      ],
+      "links": [
+        { "label": "Đọc hướng dẫn Mix & Master chuẩn -14 LUFS", "to": "/journal/dich-vu-mix-master-online-chuan-spotify-apple-music" }
       ]
     },
     {
@@ -76,11 +79,15 @@
         "Quy trình khép kín từ dựng bản phối độc bản, thu âm vocal, Mix & Master chuẩn -14 LUFS đến phát hành giúp bạn tránh hoàn toàn các lỗi kỹ thuật và rủi ro bản quyền trên chặng đường ra mắt sản phẩm."
       ],
       "bullets": [
-        "Tư vấn miễn phí ngay từ bản demo hát mộc trên điện thoại qua trang /hoa-am-phoi-khi hoặc /start-a-project.",
+        "Tư vấn miễn phí ngay từ bản demo hát mộc trên điện thoại để chốt tone, nhịp và phương án sản xuất phù hợp.",
         "Bản phối độc quyền 100%, không dùng beat mẫu đại trà, an toàn tuyệt đối khi bật kiếm tiền và đăng ký bản quyền.",
         "Hỗ trợ kiểm tra định dạng ảnh bìa, metadata và chuẩn hóa file Master đạt tiêu chuẩn của mọi kho nhạc số."
       ],
-      "callout": "Sợ thủ tục phát hành rắc rối hoặc lo bản thu chưa đủ chuẩn Spotify? Gửi demo về XKProduction qua trang /start-a-project — chúng tôi kiểm tra miễn phí và hướng dẫn trọn gói từ khâu sản xuất đến ngày lên sóng."
+      "callout": "Sợ thủ tục phát hành rắc rối hoặc lo bản thu chưa đủ chuẩn Spotify? Gửi demo về XKProduction — chúng tôi kiểm tra miễn phí và hướng dẫn trọn gói từ khâu sản xuất đến ngày lên sóng.",
+      "links": [
+        { "label": "Dịch vụ Hoà âm phối khí độc quyền", "to": "/hoa-am-phoi-khi" },
+        { "label": "Gửi demo tư vấn phát hành miễn phí", "to": "/start-a-project" }
+      ]
     }
   ]
 }

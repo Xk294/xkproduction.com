@@ -157,20 +157,55 @@ useSeoMeta({
   ogUrl: () => currentUrl.value
 })
 
-useSchemaOrg([
-  post.value ? defineArticle({
-    '@type': 'TechArticle',
-    headline: post.value.title,
-    description: post.value.excerpt,
-    datePublished: post.value.isoDate,
-    image: post.value.cover ? `${BASE_URL}${post.value.cover}` : undefined,
-    author: {
-      '@type': 'Person',
-      name: post.value.author,
-      jobTitle: post.value.authorRole
-    }
-  }) : undefined
-].filter(Boolean))
+useHead(() => {
+  if (!post.value) return {}
+  const articleGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${currentUrl.value}#article`,
+        headline: post.value.title,
+        description: post.value.excerpt,
+        datePublished: post.value.isoDate,
+        dateModified: post.value.isoDate,
+        inLanguage: 'vi-VN',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': currentUrl.value,
+        },
+        image: post.value.cover ? `${BASE_URL}${post.value.cover}` : `${BASE_URL}/images/Xkpreviewnew.png`,
+        keywords: (post.value.tags || []).join(', '),
+        articleSection: post.value.category,
+        author: {
+          '@type': 'Person',
+          name: post.value.author,
+          jobTitle: post.value.authorRole,
+          worksFor: { '@id': `${BASE_URL}/#organization` },
+        },
+        publisher: { '@id': `${BASE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${currentUrl.value}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Góc Nhìn Âm Nhạc', item: `${BASE_URL}/journal` },
+          { '@type': 'ListItem', position: 3, name: post.value.title, item: currentUrl.value },
+        ],
+      },
+    ],
+  }
+  return {
+    script: [
+      {
+        key: 'ld-blog-posting',
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(articleGraph),
+      },
+    ],
+  }
+})
 </script>
 
 <style scoped>

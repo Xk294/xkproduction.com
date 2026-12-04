@@ -1,3 +1,8 @@
+export interface BlogSectionLink {
+  label: string
+  to: string
+}
+
 export interface BlogSection {
   id: string
   heading: string
@@ -5,6 +10,7 @@ export interface BlogSection {
   quote?: string
   callout?: string
   bullets?: string[]
+  links?: BlogSectionLink[]
   image?: string
   videoEmbed?: string
 }

@@ -65,9 +65,14 @@
       "bullets": [
         "Khóa Cơ Bản (7.000.000₫ - 15 buổi 1 kèm 1): Dành cho người chưa biết nhạc lý, mục tiêu tự dựng hoàn chỉnh 1 bản beat từ Intro đến Outro.",
         "Khóa Nâng Cao (15.000.000₫ - 15 buổi 1 kèm 1): Hợp âm màu (7, 9, 11, sus, hợp âm mượn), bassline đi nốt dẫn/slide, ghost notes, phối dàn dây Strings/Brass và phân tầng tần số sạch.",
-        "Kết hợp dịch vụ hỗ trợ: Sau khi hoàn thiện beat, bạn có thể tham khảo thêm quy trình tại trang /courses và /mix-online để nâng tầm bản thu của mình."
+        "Kết hợp dịch vụ hỗ trợ: Sau khi hoàn thiện beat, bạn có thể kết hợp dịch vụ Mix & Master Online để nâng tầm bản thu trước khi phát hành."
       ],
-      "callout": "Chưa chắc mình hợp khóa Cơ Bản hay Nâng Cao? Hãy nhắn tin hoặc gửi 1 đoạn beat thử qua trang /courses hoặc /start-a-project — giảng viên sẽ kiểm tra trình độ và tư vấn lộ trình 15 buổi miễn phí trước khi bạn quyết định đăng ký."
+      "callout": "Chưa chắc mình hợp khóa Cơ Bản hay Nâng Cao? Hãy gửi 1 đoạn beat thử — giảng viên sẽ kiểm tra trình độ và tư vấn lộ trình 15 buổi miễn phí trước khi bạn quyết định đăng ký.",
+      "links": [
+        { "label": "Xem giáo án 15 buổi Khóa học 1 kèm 1", "to": "/courses" },
+        { "label": "Dịch vụ Mix & Master Online", "to": "/mix-online" },
+        { "label": "Đăng ký tư vấn lộ trình học", "to": "/start-a-project" }
+      ]
     },
     {
       "id": "chuan-bi-gi-truoc-khi-bat-dau-hoc",

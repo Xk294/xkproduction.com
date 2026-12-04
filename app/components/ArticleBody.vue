@@ -29,6 +29,18 @@
       <ul v-if="section.bullets?.length">
         <li v-for="bullet in section.bullets" :key="bullet">{{ bullet }}</li>
       </ul>
+
+      <div v-if="section.links?.length" class="article-links">
+        <NuxtLink
+          v-for="link in section.links"
+          :key="`${section.id}-${link.to}`"
+          :to="link.to"
+          class="article-link-chip"
+        >
+          <span>{{ link.label }}</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </NuxtLink>
+      </div>
     </section>
   </article>
 </template>
@@ -123,6 +135,31 @@ defineProps<{
   color: rgba(212,226,241,0.84);
   margin-bottom: 0.6rem;
   line-height: 1.75;
+}
+.article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.article-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(13, 148, 136, 0.12);
+  color: #5eead4;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.article-link-chip:hover {
+  background: rgba(13, 148, 136, 0.24);
+  border-color: rgba(45, 212, 191, 0.7);
+  transform: translateY(-1px);
 }
 @media (max-width: 768px) {
   .article-body { max-width: 100%; }
