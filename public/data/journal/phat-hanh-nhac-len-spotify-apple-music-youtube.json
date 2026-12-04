@@ -1,0 +1,86 @@
+{
+  "slug": "phat-hanh-nhac-len-spotify-apple-music-youtube",
+  "title": "Cách phát hành nhạc lên Spotify, Apple Music & bản quyền",
+  "subtitle": "Quy trình đầy đủ giúp nghệ sĩ độc lập đưa ca khúc lên các nền tảng streaming toàn cầu đúng chuẩn kỹ thuật, nhận đủ doanh thu và tránh rủi ro tranh chấp bản quyền.",
+  "excerpt": "Hướng dẫn từng bước phát hành nhạc lên Spotify, Apple Music, YouTube Music cho nghệ sĩ độc lập: chuẩn file WAV, mã ISRC, chọn distributor và bản quyền.",
+  "category": "Kiến Thức",
+  "icon": "fa-solid fa-compact-disc",
+  "author": "Nguyễn Xuân Kiệt",
+  "authorRole": "Founder / Music Producer tại XKProduction",
+  "date": "04/12/2026",
+  "isoDate": "2026-12-04",
+  "readTime": "10 phút đọc",
+  "thumb": "/images/articles/phat-hanh-nhac-len-spotify-apple-music-youtube.webp",
+  "cover": "/images/articles/phat-hanh-nhac-len-spotify-apple-music-youtube.webp",
+  "tags": ["Phát Hành Nhạc", "Spotify", "Bản Quyền Âm Nhạc", "Music Production"],
+  "sections": [
+    {
+      "id": "phat-hanh-nhac-len-spotify-can-nhung-gi",
+      "heading": "1. Phát hành nhạc lên Spotify cần chuẩn bị những tài nguyên gì?",
+      "body": [
+        "Phát hành nhạc lên Spotify (phat hanh nhac len spotify), Apple Music hay YouTube Music không thể thực hiện bằng cách tải file trực tiếp như mạng xã hội. Nghệ sĩ cần gửi bản thu thông qua một đơn vị phân phối nhạc số (Digital Music Distributor) đạt chuẩn để họ kiểm duyệt metadata, cấp mã định danh và phân phối đồng loạt lên các kho nhạc toàn cầu.",
+        "Chuẩn bị đúng định dạng ngay từ bước xuất file giúp bài hát không bị từ chối kiểm duyệt và giữ nguyên chất lượng âm thanh trên mọi nền tảng nghe nhạc trực tuyến."
+      ],
+      "bullets": [
+        "File âm thanh chuẩn Master: Định dạng WAV Stereo không nén, tối thiểu 16-bit/44.1kHz (khuyến nghị 24-bit/48kHz), mức âm lượng đạt chuẩn streaming (-14 LUFS tích hợp, True Peak <= -1.0 dBTP).",
+        "Ảnh bìa (Cover Art): Hình vuông kích thước 3000 x 3000 px, định dạng JPG hoặc PNG, sắc nét, không chứa logo nền tảng khác, không chèn đường link website hay chữ quảng cáo.",
+        "Thông tin tác phẩm (Metadata): Tên bài hát, nghệ danh chính, nghệ sĩ kết hợp (feat.), tác giả sáng tác (Composer/Lyricist), nhà sản xuất (Producer) và ngày dự kiến phát hành.",
+        "Lời bài hát (Lyrics): File văn bản chuẩn chính tả để đồng bộ lời chạy theo nhạc (Synced Lyrics) trên Spotify, Apple Music và Instagram Music."
+      ]
+    },
+    {
+      "id": "ma-isrc-upc-va-ban-quyen-hoat-dong-the-nao",
+      "heading": "2. Mã ISRC, UPC và quyền sở hữu bản quyền hoạt động như thế nào?",
+      "body": [
+        "Mỗi bản ghi âm phát hành thương mại đều cần mã ISRC (International Standard Recording Code) để hệ thống toàn cầu nhận diện chính xác từng lượt nghe và tính tiền bản quyền về đúng chủ sở hữu. Mã UPC (Universal Product Code) đóng vai trò định danh cho cả đĩa đơn (Single), EP hoặc Album.",
+        "Rất nhiều nghệ sĩ trẻ mắc sai lầm khi dùng beat mua lẻ không độc quyền (Lease Beat) hoặc beat tải từ YouTube để phát hành. Chỉ cần một người khác đăng ký Content ID trước trên cùng bản beat đó, bài hát của bạn có thể bị gỡ khỏi nền tảng hoặc mất toàn bộ doanh thu."
+      ],
+      "bullets": [
+        "Bản quyền bản ghi (Master Rights): Thuộc về người đầu tư sản xuất bản thu âm. Khi đặt phối khí độc quyền tại XKProduction, nghệ sĩ nắm giữ 100% quyền sử dụng thương mại bản phối.",
+        "Bản quyền tác giả (Publishing Rights): Thuộc về người viết giai điệu và lời bài hát. Nếu bạn phát hành bản Cover nhạc người khác, bạn cần xin phép hoặc mua giấy phép phát hành hợp lệ.",
+        "Lưu giữ mã ISRC vĩnh viễn: Nếu sau này bạn đổi đơn vị phân phối, giữ nguyên mã ISRC cũ giúp bảo toàn toàn bộ số lượt nghe (stream count) và vị trí trong playlist của khán giả."
+      ],
+      "quote": "Bản thu sạch về kỹ thuật giúp bài hát hay hơn, nhưng bản quyền sạch mới giúp bài hát sống bền vững và tạo ra doanh thu hợp pháp."
+    },
+    {
+      "id": "nen-gui-nhac-truoc-ngay-phat-hanh-bao-lau",
+      "heading": "3. Nên nộp nhạc trước ngày phát hành bao lâu để được vào Playlist?",
+      "body": [
+        "Nghệ sĩ nên hoàn tất việc nộp bài cho đơn vị phân phối trước ngày phát hành chính thức từ 2 đến 4 tuần. Khoảng thời gian đệm này vừa đủ để hệ thống kiểm duyệt kỹ thuật, vừa mở ra cơ hội gửi bài trực tiếp đến đội ngũ biên tập viên của Spotify (Editorial Playlist Pitching).",
+        "Ngay khi bài hát xuất hiện trong mục Upcoming trên Spotify for Artists, bạn cần điền đầy đủ thông tin thể loại, tâm trạng (mood), nhạc cụ chủ đạo và câu chuyện bài hát ít nhất 7 ngày trước giờ lên sóng. Ngoài ra, nộp bài sớm đảm bảo ca khúc tự động có mặt trong playlist Release Radar của những người đang theo dõi bạn."
+      ],
+      "bullets": [
+        "Trước 3-4 tuần: Hoàn tất Mix & Master chuẩn phát hành, thiết kế ảnh bìa 3000x3000 px và gửi file qua distributor.",
+        "Trước 2 tuần: Kiểm tra lại metadata trên Spotify for Artists, thực hiện Pitching vào Editorial Playlist và chuẩn bị đoạn cắt 15-30 giây cho TikTok/Reels.",
+        "Tuần phát hành: Tạo đường link gom đa nền tảng (Smart Link), đăng tải đoạn Canvas dọc 8 giây trên Spotify và kích hoạt chiến dịch chia sẻ."
+      ]
+    },
+    {
+      "id": "loi-ky-thuat-khien-nhac-bi-nho-khi-len-spotify",
+      "heading": "4. Vì sao nhiều bản tự thu bị nhỏ tiếng hoặc vỡ âm khi lên nền tảng số?",
+      "body": [
+        "Spotify, Apple Music và YouTube đều áp dụng thuật toán chuẩn hóa âm lượng (Loudness Normalization) để người nghe không bị giật mình khi chuyển bài. Nếu bạn cố nén limiter quá gắt khiến bài hát mất độ động (dynamic range), nền tảng vẫn tự động hạ âm lượng xuống mức chuẩn, khiến bản nhạc nghe mỏng, bí và thiếu sức sống hơn hẳn các bài chuyên nghiệp.",
+        "Ngược lại, nếu dải trầm (sub-bass) không được kiểm soát chặt hoặc đỉnh sóng vượt ngưỡng True Peak, bộ mã hóa nén dữ liệu (AAC/Ogg Vorbis) của nền tảng sẽ tạo ra tiếng rè lẹt xẹt ở những đoạn điệp khúc cao trào. Bạn có thể đọc sâu hơn về thông số kỹ thuật tại bài viết /journal/dich-vu-mix-master-online-chuan-spotify-apple-music."
+      ],
+      "bullets": [
+        "Kiểm soát dải trầm gọn gàng: Cắt bỏ tần số siêu trầm thừa dưới 30Hz để không lãng phí headroom.",
+        "Giữ độ động tự nhiên: Không ép limiter đến mức méo tiếng chỉ để chạy đua âm lượng.",
+        "Kiểm tra tương thích mono và loa điện thoại: Đa số người nghe khám phá bài mới qua loa điện thoại hoặc tai nghe phổ thông trước khi mở trên dàn loa lớn."
+      ]
+    },
+    {
+      "id": "ho-tro-phat-hanh-nhac-so-tai-xkproduction",
+      "heading": "5. Sản xuất trọn gói và hỗ trợ phát hành nhạc số 0đ tại XKProduction",
+      "body": [
+        "Với các nghệ sĩ chọn gói Hoà âm phối khí độc quyền (từ 2.000.000₫) hoặc sản xuất trọn gói tại XKProduction, đội ngũ sản xuất không chỉ dừng lại ở việc giao file WAV cuối cùng. Chúng tôi hỗ trợ phát hành nhạc số 0đ lên Spotify, Apple Music, YouTube Music và Zing MP3, đồng thời bàn giao 100% quyền sở hữu tác phẩm cho nghệ sĩ.",
+        "Quy trình khép kín từ dựng bản phối độc bản, thu âm vocal, Mix & Master chuẩn -14 LUFS đến phát hành giúp bạn tránh hoàn toàn các lỗi kỹ thuật và rủi ro bản quyền trên chặng đường ra mắt sản phẩm."
+      ],
+      "bullets": [
+        "Tư vấn miễn phí ngay từ bản demo hát mộc trên điện thoại qua trang /hoa-am-phoi-khi hoặc /start-a-project.",
+        "Bản phối độc quyền 100%, không dùng beat mẫu đại trà, an toàn tuyệt đối khi bật kiếm tiền và đăng ký bản quyền.",
+        "Hỗ trợ kiểm tra định dạng ảnh bìa, metadata và chuẩn hóa file Master đạt tiêu chuẩn của mọi kho nhạc số."
+      ],
+      "callout": "Sợ thủ tục phát hành rắc rối hoặc lo bản thu chưa đủ chuẩn Spotify? Gửi demo về XKProduction qua trang /start-a-project — chúng tôi kiểm tra miễn phí và hướng dẫn trọn gói từ khâu sản xuất đến ngày lên sóng."
+    }
+  ]
+}

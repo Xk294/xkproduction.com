@@ -151,6 +151,11 @@ export default defineNuxtConfig({
           { loc: 'https://xkproduction.com/images/blog-mix-master.jpg', title: 'Mix Master là gì', caption: 'Hướng dẫn mixing và mastering' }
         ]
       },
+      { loc: '/journal/hoc-lam-nhac-producer-online-1-kem-1', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/phat-hanh-nhac-len-spotify-apple-music-youtube', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/san-xuat-nhac-quang-cao-tvc-jingle-thuong-hieu', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/thu-am-tai-nha-gui-mix-online-chuan-phong-thu', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
+      { loc: '/journal/phong-thu-am-thu-duc-tphcm-uy-tin', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/gia-hoa-am-phoi-khi-2026', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
       { loc: '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music', priority: 0.9, changefreq: 'monthly', lastmod: new Date().toISOString().split('T')[0] },
@@ -293,6 +298,11 @@ export default defineNuxtConfig({
         '/services/ki-am',
         '/production',
         '/journal',
+        '/journal/hoc-lam-nhac-producer-online-1-kem-1',
+        '/journal/phat-hanh-nhac-len-spotify-apple-music-youtube',
+        '/journal/san-xuat-nhac-quang-cao-tvc-jingle-thuong-hieu',
+        '/journal/thu-am-tai-nha-gui-mix-online-chuan-phong-thu',
+        '/journal/phong-thu-am-thu-duc-tphcm-uy-tin',
         '/journal/gia-hoa-am-phoi-khi-2026',
         '/journal/arranger-la-gi-vai-tro-trong-san-xuat-am-nhac',
         '/journal/dich-vu-mix-master-online-chuan-spotify-apple-music',
